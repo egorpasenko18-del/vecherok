@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArzMarket Private - Приватный скрипт</title>
+    <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Michroma&display=swap" rel="stylesheet">
+    <style>
+        /* Базовые стили */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0d0d0d; /* Чисто черный фон */
+            color: #f0f0f0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; 
+            min-height: 200vh;
+        }
+
+        /* Неоновый фон с логотипом Arizona (ТЕПЕРЬ ПРОСТО ЧЕРНЫЙ БЛОК) */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Удалены URL, opacity, filter и animation */
+            background-color: #0d0d0d; 
+            z-index: -1;
+        }
+        
+        /* Анимация pulse теперь не используется, но оставлена на случай, если вернется */
+        @keyframes pulse {
+            from { opacity: 0.15; }
+            to { opacity: 0.3; }
+        }
+
+        /* Навигационная панель */
+        .header {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px 50px;
+            position: sticky; 
+            top: 0;
+            z-index: 100;
+            /* Фон шапки также стал черным */
+            background-color: #0d0d0d; 
+        }
+
+        .header a {
+            color: #00ffcc;
+            text-decoration: none;
+            font-size: 1.2em;
+            margin-left: 30px;
+            text-shadow: 0 0 5px #00ffcc, 0 0 10px #00ffcc;
+            transition: color 0.3s;
+        }
+
+        .header a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #fff, 0 0 20px #00ffcc;
+        }
+
+        /* Основной контент (Центрируем его) */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        /* Главный заголовок */
+        .main-title {
+            font-family: 'Major Mono Display', monospace; 
+            font-size: 5em;
+            color: #fff;
+            text-shadow: 
+                0 0 10px #ff00de, 
+                0 0 20px #ff00de, 
+                0 0 40px #ff00de, 
+                0 0 80px rgba(255, 0, 222, 0.5); 
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+
+        /* Стиль для незаполненной буквы "P" */
+        .outline-p {
+            color: transparent; 
+            -webkit-text-stroke: 2px #ff00de; 
+            text-stroke: 2px #ff00de; 
+            text-shadow: 
+                0 0 5px #ff00de, 
+                0 0 10px #ff00de, 
+                0 0 20px #ff00de, 
+                0 0 40px rgba(255, 0, 222, 0.5); 
+        }
+
+        /* Кнопка скачивания */
+        .download-btn {
+            background-color: transparent;
+            border: 3px solid #00ffcc;
+            color: #00ffcc;
+            font-family: 'Michroma', sans-serif; 
+            font-size: 1.5em;
+            padding: 15px 40px;
+            cursor: pointer;
+            text-transform: uppercase;
+            text-shadow: 0 0 5px #00ffcc;
+            box-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc inset;
+            transition: all 0.3s ease;
+            margin-top: 50px;
+        }
+
+        .download-btn:hover {
+            background-color: #00ffcc;
+            color: #0d0d0d;
+            text-shadow: none;
+            box-shadow: 0 0 20px #00ffcc, 0 0 30px #00ffcc inset;
+        }
+
+        .download-caption {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 1.1em;
+            margin-bottom: 5px; 
+        }
+        
+        /* Стили для новой неоновой надписи о пользователях */
+        .user-count {
+            color: #00ffcc;
+            font-family: 'Michroma', sans-serif;
+            font-size: 1.1em;
+            text-shadow: 0 0 5px #00ffcc, 0 0 15px rgba(0, 255, 204, 0.5);
+            margin-bottom: 80px;
+        }
+
+        /* Секция с изображениями */
+        .image-showcase {
+            display: flex;
+            justify-content: center;
+            gap: 40px; 
+            padding: 80px 0;
+            width: 100%;
+        }
+
+        .image-item {
+            width: 250px; 
+            height: 250px; 
+            border-radius: 50%; 
+            overflow: hidden;
+            border: 3px solid #ff00de; 
+            box-shadow: 0 0 10px #ff00de, 0 0 20px #ff00de;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .image-item:hover {
+             transform: scale(1.05);
+             box-shadow: 0 0 15px #ff00de, 0 0 30px #ff00de;
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+
+    <div class="header">
+        <a href="https://t.me/forumnick" target="_blank">
+            🔥 Наш Telegram Канал
+        </a>
+    </div>
+
+    <div class="main-content">
+        <h1 class="main-title">ArzMarket <span class="outline-p">P</span>rivate</h1>
+        
+        <p style="font-size: 1.5em; color: #ff00de; text-shadow: 0 0 5px #ff00de;">
+            Уникальный приватный скрипт для Arizona RP. Доступен ограниченное время!
+        </p>
+
+        <a href="https://drive.google.com/uc?export=download&id=1mUCe3hUisutlOjGTiAi-tscPd22dRsCJ" download="ArzMarket.exe">
+            <button class="download-btn">
+                СКАЧАТЬ ПРИВАТНЫЙ СКРИПТ (v1.2.5)
+            </button>
+        </a>
+        
+        <p class="download-caption">
+            Файл: ArzMarket.exe | Проверено: 03.06.2024
+        </p>
+        
+        <p class="user-count">
+            Более 16 тысяч пользователей!
+        </p>
+    </div>
+
+    <div class="image-showcase">
+        <div class="image-item">
+            <img src="https://i.imgur.com/Y3pXq8d.jpg" alt="Скриншот 1">
+        </div>
+        
+        <div class="image-item">
+            <img src="https://i.imgur.com/j43N9tU.jpg" alt="Скриншот 2">
+        </div>
+
+        <div class="image-item">
+            <img src="https://i.imgur.com/6EwH2lJ.jpg" alt="Скриншот 3">
+        </div>
+    </div>
+
+    <div style="height: 50vh;"></div>
+
+</body>
+</html>
